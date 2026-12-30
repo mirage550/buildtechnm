@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A tech district for Albuquerque</title>
-<meta name="claude:search" content="A one-page proposal website for a mixed-use tech district in Albuquerque near the Sandia Science and Technology Park. Readers review the plan and switch between three concept park layouts drawn as site plans.">
+<meta name="claude:search" content="A one-page proposal website for a mixed-use tech district around tech parks in Albuquerque. Readers review the plan and switch between three concept park layouts drawn as site plans.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);--bg:#f3f6f7;--fg:#16253a;--panel:#fff;--line:#c5d1d8;--sky:#14506b;--on:#fff;--chile:#a93226}
@@ -46,7 +46,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 <nav aria-label="Sections"><a href="#plan">The plan</a><a href="#who">Who we are</a><a href="#help">How to help</a></nav>
 <section data-page="plan">
 <h1>A tech district where Albuquerque can build</h1>
-<p>Anchor a new mixed-use center on the Sandia Science &amp; Technology Park and the Central and Eubank area: safe and clean to reach, comfortable enough to attract top talent, and set up to turn research into New Mexico high-tech manufacturing.</p>
+<p>Build mixed-use centers around Albuquerque's tech parks: safe and clean to reach, comfortable enough to attract top talent, and set up to turn research into New Mexico high-tech manufacturing.</p>
 
 <h2>The plan</h2>
 <div class="three">
@@ -69,7 +69,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 </div>
 
 <h2>Next steps</h2>
-<ol><li>The City convenes state and county leaders, landowners, Sandia, Kirtland, CNM, UNM, employers and residents.</li><li>Within six months, the group delivers a district plan, safety baseline, parcel inventory and cost estimate.</li><li>City and state leaders fund a pilot and seek any needed legislation.</li></ol>
+<ol><li>The City convenes state and county leaders, landowners, research institutions, CNM, UNM, employers and residents.</li><li>Within six months, the group delivers a district plan, safety baseline, parcel inventory and cost estimate.</li><li>City and state leaders fund a pilot and seek any needed legislation.</li></ol>
 </section>
 <section data-page="who" hidden>
 <h1>Who we are</h1>
@@ -89,7 +89,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 <h1>How to help</h1>
 <div class="three">
 <div><h3>Share the plan</h3><p>Send this site to neighbors, employers and city, county and state representatives.</p></div>
-<div><h3>Tell us what's missing</h3><p>Residents, workers and business owners know the Central and Eubank area. Their experience should shape the plan.</p></div>
+<div><h3>Tell us what's missing</h3><p>Residents, workers and business owners know the areas around our tech parks. Their experience should shape the plan.</p></div>
 <div><h3>Bring your expertise</h3><p>Planners, developers, researchers and manufacturers can help test the layouts and costs.</p></div>
 </div>
 <h2>Get involved</h2>
@@ -124,7 +124,7 @@ const L=[
 const map=document.getElementById("map"),tabs=document.getElementById("tabs");
 function show(i){const [n,b,r,t]=L[i];
 map.setAttribute("aria-label",n+" concept layout");
-map.innerHTML='<rect x="8" y="10" width="16" height="460" fill="var(--line)"/><text transform="translate(44 120) rotate(-90)" text-anchor="middle" font-size="16" fill="var(--fg)">Eubank Blvd side</text>'+
+map.innerHTML='<rect x="8" y="10" width="16" height="460" fill="var(--line)"/><text transform="translate(44 120) rotate(-90)" text-anchor="middle" font-size="16" fill="var(--fg)">Main road</text>'+
 r.map(p=>`<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" stroke="var(--line)" stroke-width="30"/>`).join("")+
 b.map(([k,x,y,w,h,l])=>{const words=w<170?l.split(" "):[l];return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${C[k][0]}"/><text text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${words.map((s,j)=>`<tspan x="${x+w/2}" y="${y+h/2+6+(j-(words.length-1)/2)*20}">${s}</tspan>`).join("")}</text>`}).join("")+
 A[i].map(([j,k])=>{const [,x,y,w,h]=b[j];return `<g transform="translate(${x+w/2} ${y+h-17})">${icon(k)}</g>`}).join("");
