@@ -113,10 +113,10 @@ const C={o:["#3d7ea6","Offices and labs over shops"],m:["#8a63a8","Pilot manufac
 /* amenity icons, drawn around 0,0 */
 const I={c:["Café","M-6-3h9v5a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4zM3-2h1a2.5 2.5 0 0 1 0 5h-1M-4-8v2M0-8v2"],r:["Restaurant","M-6-7v4a3 3 0 0 0 6 0v-4M-3-7v14M6 7v-14c-4 2-4 7 0 8"],y:["Gym","M-4 0h8M-4-5v10M4-5v10M-7-3v6M7-3v6"]};
 const icon=k=>`<circle r="12" fill="#fff" stroke="#16253a"/><path d="${I[k][1]}" fill="none" stroke="#16253a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
-/* amenities per layout: [block index, icon key] */
-const A=[[[0,"c"],[1,"r"],[2,"y"],[3,"r"],[4,"c"],[5,"r"]],
-[[0,"c"],[1,"y"],[2,"c"],[3,"r"],[4,"y"],[5,"c"]],
-[[1,"c"],[2,"r"],[3,"y"],[4,"r"],[5,"c"],[6,"c"]]];
+/* amenities per layout: [block index, icon key, side facing the street or plaza] */
+const A=[[[0,"c","b"],[1,"r","b"],[2,"y","b"],[3,"r","t"],[4,"c","t"],[5,"r","t"]],
+[[0,"c","b"],[1,"y","b"],[2,"c","r"],[3,"r","l"],[4,"y","tr"],[5,"c","tl"]],
+[[1,"c","b"],[2,"r","b"],[3,"y","t"],[4,"r","br"],[5,"c","tr"],[6,"c","l"]]];
 /* block: [type,x,y,width,height,label] */
 const L=[
 ["Main street",[["o",150,70,150,120,"Offices"],["o",320,70,150,120,"Labs"],["o",490,70,120,120,"Offices"],["o",150,270,150,110,"Offices"],["g",320,270,150,110,"Plaza"],["h",490,270,120,110,"Hotel"],["h",150,395,320,60,"Condos and corporate housing"],["m",640,70,130,385,"Manufacturing"],["s",40,190,90,80,"Parking"]],[[130,230,630,230]],"Shops, cafés and gyms face one walkable street. Easiest to build in phases, but the far end needs an anchor to stay busy."],
@@ -128,7 +128,7 @@ map.setAttribute("aria-label",n+" concept layout");
 map.innerHTML='<rect x="8" y="10" width="16" height="460" fill="var(--line)"/><text transform="translate(44 120) rotate(-90)" text-anchor="middle" font-size="16" fill="var(--fg)">Main road</text>'+
 r.map(p=>`<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" stroke="var(--line)" stroke-width="30"/>`).join("")+
 b.map(([k,x,y,w,h,l])=>{const words=w<170?l.split(" "):[l];return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${C[k][0]}"/><text text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${words.map((s,j)=>`<tspan x="${x+w/2}" y="${y+h/2+6+(j-(words.length-1)/2)*20}">${s}</tspan>`).join("")}</text>`}).join("")+
-A[i].map(([j,k])=>{const [,x,y,w,h]=b[j];return `<g transform="translate(${x+w/2} ${y+h-17})">${icon(k)}</g>`}).join("");
+A[i].map(([j,k,d])=>{const [,x,y,w,h]=b[j],px=d.includes("l")?x+17:d.includes("r")?x+w-17:x+w/2,py=d.includes("t")?y+17:d.includes("b")?y+h-17:y+h/2;return `<g transform="translate(${px} ${py})">${icon(k)}</g>`}).join("");
 document.getElementById("note").textContent=t;
 [...tabs.children].forEach((e,j)=>e.setAttribute("aria-pressed",i===j))}
 L.forEach((l,i)=>{const e=document.createElement("button");e.textContent=l[0];e.onclick=()=>show(i);tabs.append(e)});
