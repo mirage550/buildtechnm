@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A tech district for Albuquerque</title>
+<meta name="claude:search" content="A one-page proposal website for a mixed-use tech district in Albuquerque near the Sandia Science and Technology Park. Readers review the plan and switch between three concept park layouts drawn as site plans.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);--bg:#f3f6f7;--fg:#16253a;--panel:#fff;--line:#c5d1d8;--sky:#14506b;--on:#fff;--chile:#a93226}
+*{box-sizing:inherit}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101c2b;--fg:#e6eef2;--panel:#182a3d;--line:#35495d;--sky:#8fd0e6;--on:#0e1b29;--chile:#ff8f7d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101c2b;--fg:#e6eef2;--panel:#182a3d;--line:#35495d;--sky:#8fd0e6;--on:#0e1b29;--chile:#ff8f7d}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Public Sans",system-ui,sans-serif}
+.w{max-width:920px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;margin:56px 0 16px;max-width:13ch;color:var(--sky)}
+h2{font-size:2rem;margin:64px 0 12px}
+h3{margin:0 0 6px;font-size:1.25rem}
+a{color:var(--sky)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.three div{border-top:5px solid var(--chile);padding-top:12px}
+ul{padding-left:18px;margin:8px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:600 15px "Public Sans",system-ui,sans-serif;padding:10px 16px;border:2px solid var(--sky);background:none;color:var(--sky);border-radius:4px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--sky);color:var(--on)}
+button:focus-visible{outline:3px solid var(--chile);outline-offset:2px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);padding:12px}
+svg{width:100%;height:auto;display:block}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px}
+footer{margin:64px 0 32px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
+</style>
+</head>
+<body>
+<main class="w">
+<h1>A tech district where Albuquerque can build</h1>
+<p>Anchor a new mixed-use center on the Sandia Science &amp; Technology Park and the Central and Eubank area: safe and clean to reach, comfortable enough to attract top talent, and set up to turn research into New Mexico high-tech manufacturing.</p>
+
+<h2>The plan</h2>
+<div class="three">
+<div><h3>Safety and cleanliness</h3><ul><li>Daily cleaning, graffiti removal and lighting repair</li><li>Regular homeless outreach linked to shelter, treatment and housing</li><li>Visible police patrols and better transit</li></ul></div>
+<div><h3>A modern professional district</h3><ul><li>Businesses upstairs; shops, cafés and gyms downstairs</li><li>Hotels, corporate housing and condos</li><li>Time-limited support for early businesses</li></ul></div>
+<div><h3>Innovation</h3><ul><li>Incentives tied to research, local production and jobs</li><li>Shared prototyping and pilot-production space</li><li>Technician and engineer pipelines with CNM and UNM</li></ul></div>
+</div>
+
+<h2>Three ways to lay out the park</h2>
+<p>These are concept diagrams to start discussion. They are not surveyed, to scale or tied to specific parcels.</p>
+<div class="tabs" id="tabs"></div>
+<figure><svg id="map" viewBox="0 0 800 480" role="img"></svg><div class="key" id="key"></div></figure>
+<p id="note" aria-live="polite"></p>
+
+<h2>What makes it happen</h2>
+<div class="three">
+<div><h3>Faster funding decisions</h3><p>One application and parallel reviews, with a proposed 45-day target for LEDA decisions on qualifying projects. Public hearings and clawbacks stay.</p></div>
+<div><h3>Paths to ownership</h3><p>Sell parcels where the law allows, offer lease-to-own terms and keep buyback rights on land left undeveloped.</p></div>
+<div><h3>Accountable city funding</h3><p>Release part of the district funding only when published cleanup, safety, housing placement and transit targets are met.</p></div>
+</div>
+
+<h2>Next steps</h2>
+<ol><li>The City convenes state and county leaders, landowners, Sandia, Kirtland, CNM, UNM, employers and residents.</li><li>Within six months, the group delivers a district plan, safety baseline, parcel inventory and cost estimate.</li><li>City and state leaders fund a pilot and seek any needed legislation.</li></ol>
+<footer>A proposal by Michael, December 2026. Housing may require zoning or covenant changes.</footer>
+</main>
+<script>
+const C={o:["#3d7ea6","Offices and labs over shops"],m:["#8a63a8","Pilot manufacturing"],h:["#9a6216","Hotel and housing"],g:["#437a49","Plaza and green space"],s:["#5b6b7a","Parking structure"]};
+/* amenity icons, drawn around 0,0 */
+const I={c:["Café","M-6-3h9v5a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4zM3-2h1a2.5 2.5 0 0 1 0 5h-1M-4-8v2M0-8v2"],r:["Restaurant","M-6-7v4a3 3 0 0 0 6 0v-4M-3-7v14M6 7v-14c-4 2-4 7 0 8"],y:["Gym","M-4 0h8M-4-5v10M4-5v10M-7-3v6M7-3v6"]};
+const icon=k=>`<circle r="12" fill="#fff" stroke="#16253a"/><path d="${I[k][1]}" fill="none" stroke="#16253a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+/* amenities per layout: [block index, icon key] */
+const A=[[[0,"c"],[1,"r"],[2,"y"],[3,"r"],[4,"c"],[5,"r"]],
+[[0,"c"],[1,"y"],[2,"c"],[3,"r"],[4,"y"],[5,"c"]],
+[[1,"c"],[2,"r"],[3,"y"],[4,"r"],[5,"c"],[6,"c"]]];
+/* block: [type,x,y,width,height,label] */
+const L=[
+["Main street",[["o",150,70,150,120,"Offices"],["o",320,70,150,120,"Labs"],["o",490,70,120,120,"Offices"],["o",150,270,150,110,"Offices"],["g",320,270,150,110,"Plaza"],["h",490,270,120,110,"Hotel"],["h",150,395,320,60,"Condos and corporate housing"],["m",640,70,130,385,"Manufacturing"],["s",40,190,90,80,"Parking"]],[[130,230,630,230]],"Shops, cafés and gyms face one walkable street. Easiest to build in phases, but the far end needs an anchor to stay busy."],
+["Central green",[["g",300,170,200,140,"Central green"],["o",300,50,200,100,"Research offices"],["o",150,170,130,140,"Offices"],["o",520,170,130,140,"Labs"],["h",150,330,240,100,"Hotel and housing"],["h",410,330,240,100,"Condos"],["m",665,50,130,380,"Manufacturing"],["s",40,200,90,80,"Parking"]],[[130,240,300,240]],"Every building looks onto a shared green, which is good for events and natural watchfulness. The green needs daily care and programming."],
+["Parking gateway",[["s",150,180,110,120,"Parking structure"],["g",280,180,90,120,"Plaza"],["o",280,60,180,100,"Offices"],["o",280,320,180,100,"Offices"],["h",150,60,110,100,"Hotel"],["h",150,320,110,100,"Housing"],["o",480,120,130,240,"Labs"],["m",630,60,140,360,"Manufacturing"]],[[60,240,150,240],[370,240,480,240]],"Activity gathers where people park and arrive, so patrols and cleaning can start in one place. Housing sits near the busiest edge and needs noise buffering."]];
+const map=document.getElementById("map"),tabs=document.getElementById("tabs");
+function show(i){const [n,b,r,t]=L[i];
+map.setAttribute("aria-label",n+" concept layout");
+map.innerHTML='<rect x="8" y="10" width="16" height="460" fill="var(--line)"/><text transform="translate(44 120) rotate(-90)" text-anchor="middle" font-size="16" fill="var(--fg)">Eubank Blvd side</text>'+
+r.map(p=>`<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" stroke="var(--line)" stroke-width="30"/>`).join("")+
+b.map(([k,x,y,w,h,l])=>{const words=w<170?l.split(" "):[l];return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${C[k][0]}"/><text text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${words.map((s,j)=>`<tspan x="${x+w/2}" y="${y+h/2+6+(j-(words.length-1)/2)*20}">${s}</tspan>`).join("")}</text>`}).join("")+
+A[i].map(([j,k])=>{const [,x,y,w,h]=b[j];return `<g transform="translate(${x+w/2} ${y+h-17})">${icon(k)}</g>`}).join("");
+document.getElementById("note").textContent=t;
+[...tabs.children].forEach((e,j)=>e.setAttribute("aria-pressed",i===j))}
+L.forEach((l,i)=>{const e=document.createElement("button");e.textContent=l[0];e.onclick=()=>show(i);tabs.append(e)});
+document.getElementById("key").innerHTML=Object.values(C).map(c=>`<span><i style="background:${c[0]}"></i>${c[1]}</span>`).join("")+Object.keys(I).map(k=>`<span><svg viewBox="-13 -13 26 26" style="display:inline;width:22px;height:22px;vertical-align:middle;margin-right:6px">${icon(k)}</svg>${I[k][0]}</span>`).join("");
+show(0);
+</script>
+</body>
+</html>
